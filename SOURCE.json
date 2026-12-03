@@ -2,7 +2,7 @@
   "schema": "qrscan-swift-stage/1",
   "engine": {
     "repository": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust",
-    "revision": "4e48e3fefa3a5d2e2b706f24b39cddc58ce4518f"
+    "revision": "5fde1f6d2f790e7726d1900fca16e719a1e91b7e"
   },
   "package": {
     "version": "0.12.3",
@@ -17,7 +17,7 @@
     "LICENSE-APACHE-2.0": "865b180617725f20be71aa305e82efaa8e56b3c6936d68089bc63cf91cb23087",
     "LICENSE-NOTES.md": "cb1fed71c3ca48188aaea973b7e70c3eb62298d8be3dff2807f7777009499804",
     "Package.swift": "95f6df8535d0d5e781b5404cf8ce8cb0cdfa1f2ed2d2b38aec48a45af04f2142",
-    "README.md": "7f1350eb198c5838fb31c5aa8bbe22bb933c7d4235b4d1a9ab1ce0bfcc3d849e",
+    "README.md": "7f41302aa1c70305a03937dc50842300daeeabaab8a9c3f8b9ce6801c136d114",
     "Sources/QRCodeBarcodeScanner/qrcode_ai_scanner_uniffi.swift": "33674c177f38e344cdd024e16017d676b5e7645422a5af4521058fcb270251c4",
     "THIRD-PARTY.md": "542c2d99262bf4215de4de3d7e1a6e8b065b934b61ccb650dd82d2c4f96a71ab"
   }
