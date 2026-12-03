@@ -4,7 +4,7 @@
 // in process, with the open-source engine compiled into the binary target below.
 //
 // Written by scripts/stage-swift-package.py of
-// https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust from engine v0.12.2. The
+// https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust from engine v0.12.3. The
 // engine repository is the only hand-edited source: change it there, never here.
 
 import PackageDescription
@@ -25,8 +25,8 @@ let package = Package(
         // The engine's static library for iOS devices, the iOS simulator and macOS.
         .binaryTarget(
             name: "QrcodeAiScannerFFI",
-            url: "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/swift-v0.12.2/QrcodeAiScannerFFI.xcframework.zip",
-            checksum: "2ad3b4aca44335201d06c8488620a0dd96e2ed606be3959898d36143e853e514"
+            url: "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/swift-v0.12.3/QrcodeAiScannerFFI.xcframework.zip",
+            checksum: "78055e935e9166cb6ff7c6be6e4f0709c0f044f67e1d15624a8b6ffa283de744"
         ),
     ]
 )

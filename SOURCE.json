@@ -2,22 +2,22 @@
   "schema": "qrscan-swift-stage/1",
   "engine": {
     "repository": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust",
-    "revision": "8eb984ad77c1b2320a77507557fedb276f50e289"
+    "revision": "4e48e3fefa3a5d2e2b706f24b39cddc58ce4518f"
   },
   "package": {
-    "version": "0.12.2",
-    "engine_tag": "v0.12.2",
-    "engine_commit": "d0fcf8a27410f5ee182aab6477624e3fc52c4aa5",
-    "binary_target": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/swift-v0.12.2/QrcodeAiScannerFFI.xcframework.zip",
-    "checksum": "2ad3b4aca44335201d06c8488620a0dd96e2ed606be3959898d36143e853e514"
+    "version": "0.12.3",
+    "engine_tag": "v0.12.3",
+    "engine_commit": "0fe9f1c52ace92fc9eee086ee62adbae98a4abd3",
+    "binary_target": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/swift-v0.12.3/QrcodeAiScannerFFI.xcframework.zip",
+    "checksum": "78055e935e9166cb6ff7c6be6e4f0709c0f044f67e1d15624a8b6ffa283de744"
   },
   "files": {
     ".gitignore": "f736571a3a9d6559c57bf4f9d0d255c57bb84af6b7712e3e5c3cec55184d5a13",
     "LICENSE": "f4d433b564117e27b6aaf8f2902f2200368f57bb2d8286129c2f1774c000295a",
     "LICENSE-APACHE-2.0": "865b180617725f20be71aa305e82efaa8e56b3c6936d68089bc63cf91cb23087",
-    "LICENSE-NOTES.md": "d4f33621b669339cbaae2b7e23ca60ea8597dbecb7da0dc864ac9078eb6b2f96",
-    "Package.swift": "6a4e5532d1df24e069e7c2d2e8ac55aa717a642594129228ff6d7b03efe80557",
-    "README.md": "8c5bb7b6bd83bd9b7f1264b9062e7cb7acc798d1b86e57eab4c904472caf2447",
+    "LICENSE-NOTES.md": "cb1fed71c3ca48188aaea973b7e70c3eb62298d8be3dff2807f7777009499804",
+    "Package.swift": "95f6df8535d0d5e781b5404cf8ce8cb0cdfa1f2ed2d2b38aec48a45af04f2142",
+    "README.md": "7f1350eb198c5838fb31c5aa8bbe22bb933c7d4235b4d1a9ab1ce0bfcc3d849e",
     "Sources/QRCodeBarcodeScanner/qrcode_ai_scanner_uniffi.swift": "33674c177f38e344cdd024e16017d676b5e7645422a5af4521058fcb270251c4",
     "THIRD-PARTY.md": "542c2d99262bf4215de4de3d7e1a6e8b065b934b61ccb650dd82d2c4f96a71ab"
   }
