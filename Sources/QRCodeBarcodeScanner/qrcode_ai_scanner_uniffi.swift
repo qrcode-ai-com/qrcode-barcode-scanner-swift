@@ -39,6 +39,52 @@ fileprivate extension ForeignBytes {
     init(bufferPointer: UnsafeBufferPointer<UInt8>) {
         self.init(len: Int32(bufferPointer.count), data: bufferPointer.baseAddress)
     }
+
+    init(rawBufferPointer: UnsafeRawBufferPointer) {
+        self.init(
+            len: Int32(rawBufferPointer.count),
+            data: rawBufferPointer.baseAddress?.assumingMemoryBound(to: UInt8.self)
+        )
+    }
+}
+
+// Converter for `&[u8]` / `[ByRef] bytes` arguments.
+//
+// Conforms to `FfiConverter` so the compiler enforces the full converter
+// method set. Only the scope-bound `lower(_:_body:)` overload is sound —
+// zero-copy byte buffers only flow foreign -> Rust, and only in argument
+// position. The four protocol-witness methods (`lift`, `lower`, `read`,
+// `write`) `fatalError` at runtime if anyone reaches them.
+//
+// The scope-bound `lower` takes a closure because the `ForeignBytes`
+// pointer is only guaranteed valid for the duration of
+// `Data.withUnsafeBytes`. Callers must run the full FFI call inside
+// the closure body.
+fileprivate enum FfiConverterByRefBytes: FfiConverter {
+    typealias SwiftType = Data
+    typealias FfiType = ForeignBytes
+
+    static func lower<R>(_ value: Data, _ body: (ForeignBytes) throws -> R) rethrows -> R {
+        return try value.withUnsafeBytes { rawBuf in
+            try body(ForeignBytes(rawBufferPointer: rawBuf))
+        }
+    }
+
+    static func lower(_ value: Data) -> ForeignBytes {
+        fatalError("ByRef bytes cannot use the plain lower: returning ForeignBytes escapes the Data.withUnsafeBytes scope. Use the scope-bound lower(_:_body:) overload instead.")
+    }
+
+    static func lift(_ value: ForeignBytes) throws -> Data {
+        fatalError("ByRef bytes cannot be lifted: zero-copy &[u8] only flows foreign->Rust")
+    }
+
+    static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> Data {
+        fatalError("ByRef bytes cannot be read from a buffer: zero-copy &[u8] is only supported in argument position, not nested in records/options/etc.")
+    }
+
+    static func write(_ value: Data, into buf: inout [UInt8]) {
+        fatalError("ByRef bytes cannot be written to a buffer: zero-copy &[u8] is only supported in argument position, not nested in records/options/etc.")
+    }
 }
 
 // For every type used in the interface, we provide helper methods for conveniently
@@ -523,7 +569,8 @@ fileprivate struct FfiConverterData: FfiConverterRustBuffer {
  * Ruby backend writes invalid Ruby for a variant with an unnamed value, and
  * the other generators named that value `v1` and showed it in the message.
  */
-public enum ScanBindingError: Swift.Error, Equatable, Hashable, Foundation.LocalizedError {
+public 
+enum ScanBindingError: Swift.Error, Equatable, Hashable, Foundation.LocalizedError {
 
     
     
@@ -818,7 +865,8 @@ fileprivate struct FfiConverterSequenceString: FfiConverterRustBuffer {
  */
 public func capabilities()throws  -> String  {
     return try  FfiConverterString.lift(try rustCallWithError(FfiConverterTypeScanBindingError_lift) {
-    uniffi_qrcode_ai_scanner_uniffi_fn_func_capabilities($0
+        uniffiCallStatus in
+    uniffi_qrcode_ai_scanner_uniffi_fn_func_capabilities(uniffiCallStatus
     )
 })
 }
@@ -843,9 +891,16 @@ public func capabilities()throws  -> String  {
  * symbologies the app handles: no reader of another symbology runs, and the
  * report says what was looked for (`trace.formats`). Unset or empty = every
  * symbology; an unknown name is `ScanFailed` ending `[QRS-006]`.
+ *
+ * `retail` (`off` | `mode1` | `mode2` | `mode3`) selects the GS1 retail
+ * transmit mode: `mode1` adds `retail` with each item's GTIN, `mode2` with
+ * its richest GS1 data, `mode3` with every symbol under the item's label
+ * identification, one pack per GTIN. Unset or `off` = no `retail` key; an
+ * unknown name is `ScanFailed` ending `[QRS-006]`.
  */
-public func scan(image: Data, profile: String = "full", maxDimension: UInt32? = nil, maxPixels: UInt64? = nil, budgetMs: UInt64? = nil, scoreSkipAxes: [String]? = nil, scoreSkipChecks: [String]? = nil, alphaBackground: String? = nil, alphaPalette: [String]? = nil, scorePreset: String? = nil, formats: [String]? = nil)throws  -> String  {
+public func scan(image: Data, profile: String = "full", maxDimension: UInt32? = nil, maxPixels: UInt64? = nil, budgetMs: UInt64? = nil, scoreSkipAxes: [String]? = nil, scoreSkipChecks: [String]? = nil, alphaBackground: String? = nil, alphaPalette: [String]? = nil, scorePreset: String? = nil, formats: [String]? = nil, retail: String? = nil)throws  -> String  {
     return try  FfiConverterString.lift(try rustCallWithError(FfiConverterTypeScanBindingError_lift) {
+        uniffiCallStatus in
     uniffi_qrcode_ai_scanner_uniffi_fn_func_scan(
         FfiConverterData.lower(image),
         FfiConverterString.lower(profile),
@@ -857,7 +912,8 @@ public func scan(image: Data, profile: String = "full", maxDimension: UInt32? = 
         FfiConverterOptionString.lower(alphaBackground),
         FfiConverterOptionSequenceString.lower(alphaPalette),
         FfiConverterOptionString.lower(scorePreset),
-        FfiConverterOptionSequenceString.lower(formats),$0
+        FfiConverterOptionSequenceString.lower(formats),
+        FfiConverterOptionString.lower(retail),uniffiCallStatus
     )
 })
 }
@@ -868,10 +924,11 @@ public func scan(image: Data, profile: String = "full", maxDimension: UInt32? = 
  * cap attacker-controlled dimensions before any pixel work; `budget_ms`
  * overrides the profile's wall-clock budget (0 = unbounded) — the camera
  * loop's per-frame bound. `formats`: see [`scan`] — a camera that only
- * handles QR Codes names `qr_code`.
+ * handles QR Codes names `qr_code`. `retail`: see [`scan`].
  */
-public func scanFrame(rgba: Data, width: UInt32, height: UInt32, profile: String = "frame", maxDimension: UInt32? = nil, maxPixels: UInt64? = nil, budgetMs: UInt64? = nil, scoreSkipAxes: [String]? = nil, scoreSkipChecks: [String]? = nil, alphaBackground: String? = nil, alphaPalette: [String]? = nil, scorePreset: String? = nil, formats: [String]? = nil)throws  -> String  {
+public func scanFrame(rgba: Data, width: UInt32, height: UInt32, profile: String = "frame", maxDimension: UInt32? = nil, maxPixels: UInt64? = nil, budgetMs: UInt64? = nil, scoreSkipAxes: [String]? = nil, scoreSkipChecks: [String]? = nil, alphaBackground: String? = nil, alphaPalette: [String]? = nil, scorePreset: String? = nil, formats: [String]? = nil, retail: String? = nil)throws  -> String  {
     return try  FfiConverterString.lift(try rustCallWithError(FfiConverterTypeScanBindingError_lift) {
+        uniffiCallStatus in
     uniffi_qrcode_ai_scanner_uniffi_fn_func_scan_frame(
         FfiConverterData.lower(rgba),
         FfiConverterUInt32.lower(width),
@@ -885,7 +942,8 @@ public func scanFrame(rgba: Data, width: UInt32, height: UInt32, profile: String
         FfiConverterOptionString.lower(alphaBackground),
         FfiConverterOptionSequenceString.lower(alphaPalette),
         FfiConverterOptionString.lower(scorePreset),
-        FfiConverterOptionSequenceString.lower(formats),$0
+        FfiConverterOptionSequenceString.lower(formats),
+        FfiConverterOptionString.lower(retail),uniffiCallStatus
     )
 })
 }
@@ -905,13 +963,13 @@ private let initializationResult: InitializationResult = {
     if bindings_contract_version != scaffolding_contract_version {
         return InitializationResult.contractVersionMismatch
     }
-    if (uniffi_qrcode_ai_scanner_uniffi_checksum_func_capabilities() != 63118) {
+    if (uniffi_qrcode_ai_scanner_uniffi_checksum_func_capabilities() != 30580) {
         return InitializationResult.apiChecksumMismatch
     }
-    if (uniffi_qrcode_ai_scanner_uniffi_checksum_func_scan() != 16359) {
+    if (uniffi_qrcode_ai_scanner_uniffi_checksum_func_scan() != 63126) {
         return InitializationResult.apiChecksumMismatch
     }
-    if (uniffi_qrcode_ai_scanner_uniffi_checksum_func_scan_frame() != 37144) {
+    if (uniffi_qrcode_ai_scanner_uniffi_checksum_func_scan_frame() != 29884) {
         return InitializationResult.apiChecksumMismatch
     }
 

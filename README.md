@@ -50,7 +50,7 @@ The [QR code scanner](https://qrcode-ai.com/en-US/qr-code-scanner) and [barcode 
 Add the package by this repository's URL, in Xcode or in a `Package.swift`:
 
 ```swift
-.package(url: "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift.git", from: "0.12.3")
+.package(url: "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift.git", from: "0.14.0")
 ```
 
 Then link `.product(name: "QRCodeBarcodeScanner", package: "qrcode-barcode-scanner-swift")` to
@@ -89,7 +89,7 @@ let frameJson = try scanFrame(rgba: pixels, width: width, height: height, profil
 Each call returns the report as a JSON `String` and throws `ScanBindingError` for an image it
 cannot read or an option it does not know. An image without a code is not an error: its report
 has no detections. The profiles are `fast`, `full` and `frame`; the report's fields are
-described in the engine's [report specification](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/5fde1f6d2f790e7726d1900fca16e719a1e91b7e/spec/01-report.md).
+described in the engine's [report specification](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/1e4b7c50c7845528de26524704919aee30a77f4c/spec/01-report.md).
 
 Decode the report leniently: it grows by additive keys and enum values, so make new keys
 optional and read enum-like values such as `geometry.kind` as `String`. A report is final only
@@ -174,9 +174,9 @@ in your app.
 
 The engine repository, [qrcode-barcode-scanner-rust](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust),
 is the only hand-edited source of this package. Its workflow
-[Swift package](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/5fde1f6d2f790e7726d1900fca16e719a1e91b7e/.github/workflows/swift-package.yml) builds the engine tag that
+[Swift package](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/1e4b7c50c7845528de26524704919aee30a77f4c/.github/workflows/swift-package.yml) builds the engine tag that
 `SOURCE.json` names for iOS and macOS, generates the Swift with UniFFI, and
-[`scripts/stage-swift-package.py`](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/5fde1f6d2f790e7726d1900fca16e719a1e91b7e/scripts/stage-swift-package.py) writes this whole tree
+[`scripts/stage-swift-package.py`](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/1e4b7c50c7845528de26524704919aee30a77f4c/scripts/stage-swift-package.py) writes this whole tree
 from one commit of the engine repository. The same workflow compares this repository with the
 stage of the commit it names, and installs the staged package in a clean Swift package, where it
 reads both codes of the engine's mixed QR code and Code 128 sample in the three profiles.
@@ -187,9 +187,11 @@ this repository on a commit whose `Package.swift` pins that release.
 
 ## License
 
-The package is distributed under the license of the engine version it is built from, which
-`LICENSE` holds; [LICENSE-NOTES.md](LICENSE-NOTES.md) says which part of the package each license
-covers.
+The package is distributed under the license of the engine version it is built from. Since engine
+0.13.0 that is `MIT AND Apache-2.0`: `LICENSE` holds the MIT License, `LICENSE-APACHE-2.0` the
+Apache License 2.0 of the GS1 Barcode Syntax Dictionary and the rxing-derived reader the engine
+holds, and `NOTICE` the GS1 notice. [LICENSE-NOTES.md](LICENSE-NOTES.md) says which part of the
+package each license covers.
 
 Maintained by **Thibaut Mélen & Nicolas Cella** for **QR Code AI**, a product of **SuperNovae Studio**. The license of each component is stated in its own license files.
 
