@@ -2,25 +2,27 @@
   "schema": "qrscan-swift-stage/1",
   "engine": {
     "repository": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust",
-    "revision": "68a8675afac55938287e6d250ac6c2ea9698dc9e"
+    "revision": "2f19a132e1618c57a44a88b57119849203a4c395"
   },
   "package": {
-    "version": "0.14.1",
-    "engine_tag": "v0.14.1",
-    "engine_commit": "9c880467ba37e8e412cfe37b1b14d7f9f5bf4d6a",
-    "binary_target": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/swift-v0.14.1/QrcodeAiScannerFFI.xcframework.zip",
-    "checksum": "66dd8c6bca96b3d340e39333b06a63dc802688d3996fdfd20a8936775746a1a8"
+    "version": "0.14.2",
+    "engine_tag": "v0.14.2",
+    "engine_commit": "d835ee1999b4aa9395fb40041c5c0133eb40403d",
+    "binary_target": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/swift-v0.14.2/QrcodeAiScannerFFI.xcframework.zip",
+    "checksum": "ac8932b0c4fc18f67112812e24120a71ee7ec0e06871a07cef7240a6332b884b"
   },
   "files": {
     ".gitignore": "f736571a3a9d6559c57bf4f9d0d255c57bb84af6b7712e3e5c3cec55184d5a13",
+    ".spi.yml": "e1b016678feb4f19474aa409f3d82a2925920f9bf2a1c04cd522806dfabfe672",
     "LICENSE": "f4d433b564117e27b6aaf8f2902f2200368f57bb2d8286129c2f1774c000295a",
     "LICENSE-APACHE-2.0": "865b180617725f20be71aa305e82efaa8e56b3c6936d68089bc63cf91cb23087",
-    "LICENSE-NOTES.md": "491c0ebce2aeb5cba8111cffe1e4e19119d930390ee9380bea508be3bc3903c1",
-    "LICENSING.md": "2642dbfb3bfec8e2a365f4b869a6ff46c84412c808412a8259f7b43b852ef3a6",
+    "LICENSE-NOTES.md": "2f99f82551dfe6a6f17c0ce117434d141720b668048862f4d086647f89b892b5",
+    "LICENSING.md": "508a87a9106c64f770fbe765718e70542c577c19573e59d19aea69c701ed9674",
     "NOTICE": "39e8aa37c1e1c88876437d0ac3aeb3e9b8e566f115edb73c344529242a7a6222",
-    "Package.swift": "10ad14268d0bbf37e3e1d89b26ea8437ef28290f3567a99454eb30007ff8bff2",
-    "README.md": "4362e194a8d675274a9eebcf0d3485b9d3d7ea831a31d45f3fb9d736f013df63",
+    "Package.swift": "e048041f52b1ac42340594ad9edd2f0f0183f77d752379eb72027e01f356b3d8",
+    "README.md": "7dc75c1a04666efbf7131bc58f6c303178d3911012f35981c3ed1fbc05383407",
+    "Sources/QRCodeBarcodeScanner/QRCodeBarcodeScanner.docc/QRCodeBarcodeScanner.md": "a3a8ad8822d87bd2b01091e6aeadf852a15fa417f11e342fe12d64f55a30f695",
     "Sources/QRCodeBarcodeScanner/qrcode_ai_scanner_uniffi.swift": "d2dfc82f48a6b0ef4b41bebc2a2fc5c602a072e341f11bfef5f37a0613aa46cc",
-    "THIRD-PARTY.md": "131e194e4eb24521b45002b9e61d0097b05578aa07189d0d8a4547c214a7dcaf"
+    "THIRD-PARTY.md": "3dd42116f8a5a1e746195620a217227bca541cd14037a4d2e1a0f1f74aba925c"
   }
 }
