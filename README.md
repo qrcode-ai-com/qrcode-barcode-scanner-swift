@@ -20,7 +20,7 @@ In Xcode, choose **File > Add Package Dependencies** and paste this repository's
 `Package.swift`, add:
 
 ```swift
-.package(url: "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift.git", from: "0.15.0")
+.package(url: "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift.git", from: "0.16.0")
 ```
 
 Then link `.product(name: "QRCodeBarcodeScanner", package: "qrcode-barcode-scanner-swift")` to your
@@ -215,7 +215,7 @@ the same one that every other package of this scanner returns:
 
 New versions add keys and values, so make new keys optional and read values such as `geometry.kind`
 as `String`. When `content.charset` is `"unknown"`, use the bytes in `content.raw` (base64) instead of
-the text. The [report format](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/12469ca8da1935623631f0841ce4ad2788589b1b/spec/01-report.md) describes every field.
+the text. The [report format](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/41929d78dd37d6f913a06c304c99b45809bdb7fc/spec/01-report.md) describes every field.
 
 ## What it reads
 
